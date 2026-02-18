@@ -167,3 +167,77 @@
 .item-write { background: rgba(231, 110, 138, 0.1); }
 .empty { opacity: 0.4; font-size: 0.85rem; }
 .error { color: #e76e8a; }
+
+/* ---- Table column diff ---- */
+
+.item-table {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.table-name-btn {
+  display: inline-block;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+  font-family: monospace;
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(100, 108, 255, 0.1);
+  border: 1px solid rgba(100, 108, 255, 0.25);
+  width: 100%;
+  box-sizing: border-box;
+}
+.table-name-btn:hover {
+  background: rgba(100, 108, 255, 0.2);
+}
+.hint {
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.5;
+  font-family: sans-serif;
+}
+.col-diff-panel {
+  margin: 0.5rem 0 0.25rem;
+  padding: 0.5rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  border: 1px solid #333;
+  overflow-x: auto;
+}
+.col-diff-chips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.chip.col-diff-chip { background: #3a2a0a; color: #ffc15e; }
+.chip.col-identical { background: #1a3a2a; color: #6ee7a0; }
+.col-loading { font-size: 0.8rem; opacity: 0.6; margin: 0.25rem 0.4rem; }
+.col-error { font-size: 0.8rem; margin: 0.25rem 0.4rem; }
+
+.col-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+.col-table th {
+  text-align: left;
+  padding: 0.25rem 0.5rem;
+  opacity: 0.6;
+  font-weight: 600;
+  border-bottom: 1px solid #333;
+  font-family: sans-serif;
+}
+.col-table td {
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid #222;
+}
+.col-row.col-match td { background: transparent; }
+.col-row.col-diff td { background: rgba(255, 193, 94, 0.07); }
+.col-row.col-only_in_read td { background: rgba(110, 231, 160, 0.08); }
+.col-row.col-only_in_write td { background: rgba(231, 110, 138, 0.08); }
+.col-id { opacity: 0.4; width: 2rem; text-align: right; }
+.col-name { font-weight: 600; }
+.col-type-diff { color: #ffc15e; }
+.null-diff { color: #ffc15e; }

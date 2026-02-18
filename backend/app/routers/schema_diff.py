@@ -3,8 +3,8 @@ import traceback
 
 from fastapi import APIRouter, HTTPException
 from app.database import read_engine, write_engine
-from app.schemas import SchemaDiffResponse
-from app.services.schema_compare import compare_schemas
+from app.schemas import SchemaDiffResponse, TableColumnDiffResponse
+from app.services.schema_compare import compare_schemas, compare_table_columns
 
 logger = logging.getLogger(__name__)
 
@@ -34,5 +34,17 @@ def schema_diff():
         )
     except Exception as e:
         logger.error("Schema diff failed: %s", e)
+        logger.error(traceback.format_exc())
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/table-columns/{table_name}", response_model=TableColumnDiffResponse)
+def table_column_diff(table_name: str):
+    try:
+        logger.info("Comparing columns for table: %s", table_name)
+        columns = compare_table_columns(read_engine, write_engine, table_name)
+        return TableColumnDiffResponse(table_name=table_name.upper(), columns=columns)
+    except Exception as e:
+        logger.error("Table column diff failed for %s: %s", table_name, e)
         logger.error(traceback.format_exc())
         raise HTTPException(status_code=500, detail=str(e))
