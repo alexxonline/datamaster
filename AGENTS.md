@@ -31,6 +31,18 @@
   conn.execute(query, {"vals": ["A", "B", "C"]})
   ```
 
+## Oracle Schema Queries
+- Object listing: `user_objects` — columns `object_name`, `object_type`, `status`
+- Column listing: `user_tab_columns` — columns `column_name`, `data_type`, `data_length`, `data_precision`, `data_scale`, `nullable`, `column_id`; filter by `table_name = :table_name` (always UPPERCASE)
+- Always pass table names as `.upper()` when querying Oracle — identifiers are stored uppercase
+
+## Feature: Table Column Diff
+- Endpoint: `GET /api/schema/table-columns/{table_name}`
+- Service: `compare_table_columns(read_engine, write_engine, table_name)` in `backend/app/services/schema_compare.py`
+- Column status values: `"match"` | `"diff"` | `"only_in_read"` | `"only_in_write"`
+- Type formatting helper `formatType(col)` in frontend handles `VARCHAR2(n)`, `NUMBER(p,s)`, bare types, etc.
+- Frontend loads column data lazily (on first click per table) using a `Set<string>` of expanded table names
+
 ## Running the App
 ```bash
 # Backend (from project root in WSL)
