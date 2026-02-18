@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from app.routers import schema_diff
 from app.routers import data_diff
 from app.routers import config
+from app.routers import sql_scripts
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
@@ -24,6 +25,7 @@ app.add_middleware(
 app.include_router(schema_diff.router)
 app.include_router(data_diff.router)
 app.include_router(config.router)
+app.include_router(sql_scripts.router)
 
 
 @app.get("/api/health")

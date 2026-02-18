@@ -12,6 +12,10 @@ export function Home() {
           <h3>Data Diff</h3>
           <p>Compare actual row data between tables that exist in both databases with identical structure.</p>
         </a>
+        <a href="/sql-scripts" class="home-card">
+          <h3>SQL Scripts</h3>
+          <p>Generate DDL definitions and INSERT scripts from the READ database.</p>
+        </a>
       </div>
     </div>
   )
