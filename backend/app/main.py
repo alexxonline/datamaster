@@ -3,6 +3,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import schema_diff
+from app.routers import data_diff
 
 logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
@@ -18,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(schema_diff.router)
+app.include_router(data_diff.router)
 
 
 @app.get("/api/health")

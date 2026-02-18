@@ -8,6 +8,10 @@ export function Home() {
           <h3>Schema Diff</h3>
           <p>Compare objects (tables, views, triggers, procedures, sequences) between two databases.</p>
         </a>
+        <a href="/data-diff" class="home-card">
+          <h3>Data Diff</h3>
+          <p>Compare actual row data between tables that exist in both databases with identical structure.</p>
+        </a>
       </div>
     </div>
   )

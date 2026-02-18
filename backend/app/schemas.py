@@ -42,3 +42,24 @@ class ColumnDiff(BaseModel):
 class TableColumnDiffResponse(BaseModel):
     table_name: str
     columns: list[ColumnDiff]
+
+
+class TableStructureStatus(BaseModel):
+    table_name: str
+    status: str  # "same_structure" | "diff_structure" | "only_read" | "only_write"
+
+
+class TableDataListResponse(BaseModel):
+    tables: list[TableStructureStatus]
+
+
+class RowDiffResponse(BaseModel):
+    table_name: str
+    columns: list[str]
+    only_in_read: list[dict]
+    only_in_write: list[dict]
+    only_in_read_count: int
+    only_in_write_count: int
+    truncated: bool
+    identical: bool
+    skipped_columns: list[str] = []

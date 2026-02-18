@@ -57,11 +57,7 @@ function formatType(col: ColumnInfo | null): string {
 
 // ---- TableColumnView component ----
 
-interface TableColumnViewProps {
-  tableName: string
-}
-
-function TableColumnView({ tableName }: TableColumnViewProps) {
+function TableColumnView({ tableName }: { tableName: string }) {
   const [data, setData] = useState<TableColumnDiffResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)

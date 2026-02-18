@@ -9,6 +9,7 @@ export function Nav() {
       <div class="nav-links">
         <a href="/" onClick={(e) => { e.preventDefault(); route('/') }}>Home</a>
         <a href="/schema-diff" onClick={(e) => { e.preventDefault(); route('/schema-diff') }}>Schema Diff</a>
+        <a href="/data-diff" onClick={(e) => { e.preventDefault(); route('/data-diff') }}>Data Diff</a>
       </div>
     </nav>
   )
