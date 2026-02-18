@@ -455,3 +455,41 @@
 .rd-null { opacity: 0.35; font-style: italic; }
 .rd-cell { cursor: default; }
 .rd-identical-msg { font-size: 0.82rem; opacity: 0.5; margin: 0.25rem 0 0; }
+
+/* Config page */
+.config-cards {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.config-card {
+  background: #1e1e2e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  min-width: 260px;
+  color: #EEEEEE;
+}
+.config-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.config-table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.config-table th {
+  text-align: left;
+  padding: 0.3rem 1rem 0.3rem 0;
+  opacity: 0.55;
+  font-weight: 500;
+  font-family: sans-serif;
+  white-space: nowrap;
+}
+.config-table td {
+  padding: 0.3rem 0;
+  font-family: monospace;
+}
