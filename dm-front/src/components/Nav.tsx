@@ -1,0 +1,15 @@
+import { route } from 'preact-router'
+
+export function Nav() {
+  return (
+    <nav class="nav">
+      <div class="nav-brand" onClick={() => route('/')}>
+        DataMaster
+      </div>
+      <div class="nav-links">
+        <a href="/" onClick={(e) => { e.preventDefault(); route('/') }}>Home</a>
+        <a href="/schema-diff" onClick={(e) => { e.preventDefault(); route('/schema-diff') }}>Schema Diff</a>
+      </div>
+    </nav>
+  )
+}

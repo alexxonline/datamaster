@@ -1,0 +1,1 @@
+Note: The WSL gateway IP (172.21.80.1) can change on reboot. For a stable setup, you could add a script that reads it from ip route show default or use host.docker.internal if available.
