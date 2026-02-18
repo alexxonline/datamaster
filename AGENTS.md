@@ -43,6 +43,25 @@
 - Type formatting helper `formatType(col)` in frontend handles `VARCHAR2(n)`, `NUMBER(p,s)`, bare types, etc.
 - Frontend loads column data lazily (on first click per table) using a `Set<string>` of expanded table names
 
+## Feature: Data Diff (row-level comparison)
+- Frontend route: `/data-diff` → `dm-front/src/pages/DataDiff.tsx`
+- Backend router: `backend/app/routers/data_diff.py`, prefix `/api/data`
+- Endpoints:
+  - `GET /api/data/tables` — lists all tables with status: `same_structure` | `diff_structure` | `only_read` | `only_write`
+  - `GET /api/data/row-diff/{table_name}` — row-level diff, 10s timeout (HTTP 408 on timeout)
+- Service functions in `backend/app/services/schema_compare.py`: `get_tables_data_status()`, `get_row_diff()`
+- Row comparison is done **in Python** (not SQL MINUS): fetch ordered rows from each DB, build key-tuple sets, compute symmetric difference
+  - Oracle MINUS requires a database link between the two schemas — do NOT use it
+- Column types that cannot be compared (skip them): `BLOB`, `CLOB`, `NCLOB`, `XMLTYPE`, `RAW`, `LONG RAW`, `LONG`
+  - These are tracked in `skipped_columns` and surfaced in the UI
+- Fetch cap: 5000 rows per table per DB; return at most 200 differing rows per side — set `truncated: True` if exceeded
+- Timeout pattern for slow queries: `concurrent.futures.ThreadPoolExecutor(max_workers=1)` + `future.result(timeout=N)`
+- Always validate dynamic table/column identifiers against `^[A-Z0-9_$#]{1,128}$` before interpolating into SQL
+
+## Agent Tool Gotchas
+- `replace_string_in_file`: when the `oldString` matches ONLY the very first line of a file, the tool prepends the `newString` instead of replacing — the old content remains appended, causing duplicate declarations. Always include several lines of context after the target to uniquely anchor the match.
+- After any file replacement that touches the top of a TSX file, immediately verify with `tsc -b` and check line count to detect duplication early.
+
 ## Running the App
 ```bash
 # Backend (from project root in WSL)
