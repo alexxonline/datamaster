@@ -62,6 +62,31 @@
 - `replace_string_in_file`: when the `oldString` matches ONLY the very first line of a file, the tool prepends the `newString` instead of replacing — the old content remains appended, causing duplicate declarations. Always include several lines of context after the target to uniquely anchor the match.
 - After any file replacement that touches the top of a TSX file, immediately verify with `tsc -b` and check line count to detect duplication early.
 
+## Feature: SQL Scripts (DDL + INSERT generation)
+- Frontend route: `/sql-scripts` → `dm-front/src/pages/SqlScripts.tsx`
+- Backend router: `backend/app/routers/sql_scripts.py`, prefix `/api/sql`
+- Endpoints:
+  - `GET /api/sql/objects` — lists all objects (TABLE, VIEW, TRIGGER, PROCEDURE, SEQUENCE) from READ DB
+  - `GET /api/sql/ddl/{object_type}/{object_name}` — returns DDL via `DBMS_METADATA.GET_DDL`
+  - `GET /api/sql/inserts/{table_name}` — generates INSERT statements for up to 5000 rows
+- **Oracle DDL retrieval**: use `DBMS_METADATA.GET_DDL(:otype, :oname)` called via `SELECT ... FROM DUAL`
+- **LOB handling**: oracledb may return a LOB object instead of a string — always check `hasattr(result, "read")` and call `.read()` if so:
+  ```python
+  ddl = row[0]
+  if hasattr(ddl, "read"):
+      ddl = ddl.read()
+  return str(ddl).strip()
+  ```
+- **INSERT generation**: map Oracle types to SQL literals in Python — treat `NUMBER`/`INTEGER`/`FLOAT` as bare numbers, `DATE`/`TIMESTAMP` with `TO_DATE`/`TO_TIMESTAMP`, everything else as single-quoted strings with `'` escaped as `''`
+- Skip columns with types: `BLOB`, `CLOB`, `NCLOB`, `XMLTYPE`, `RAW`, `LONG RAW`, `LONG` (same set as data diff)
+- Always validate object names with `^[A-Z0-9_$#]{1,128}$` before interpolating into SQL; raise HTTP 400 on failure
+- INSERT fetch cap: 5000 rows; return `truncated: True` flag in response if exceeded
+
+## CSS / Styling Gotchas
+- **Always pin explicit `background` colors on UI panels** — never rely on color inheritance or the browser default. On Windows with a light OS theme, the CSS `color-scheme: light dark` declaration in `index.css` can cause unstyled panels to render with a white background while inherited text colors remain light (e.g. `#ccc`, `#ddd`), making text invisible.
+- Pattern: every `.ss-left`, `.ss-right`, and list container gets `background: #1a1a2a` (or equivalent dark color) explicitly in CSS.
+- The project uses a fully dark theme — set `color-scheme: dark` in `:root` of `index.css` if you want to enforce it globally, or add explicit backgrounds to every panel.
+
 ## Running the App
 ```bash
 # Backend (from project root in WSL)
